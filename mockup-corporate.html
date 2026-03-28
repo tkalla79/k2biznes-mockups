@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K2Biznes — Mockup C: Clean Corporate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --bg: #FAFAFA;
+  --bg-navy: #2A324B;
+  --bg-navy-deep: #1E2538;
+  --red: #C90C0F;
+  --red-light: #E8191C;
+  --navy: #2A324B;
+  --navy-light: #354163;
+  --white: #FFFFFF;
+  --text: #1a1f2e;
+  --text-mid: #4a5068;
+  --text-light: #8a8fa0;
+  --border: #e2e4ea;
+  --font-display: 'Syne', 'Arial Black', sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ===== VARIANT LABEL ===== */
+.variant-label {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  padding: 8px 16px;
+}
+
+/* ===== STICKY NAV BAR ===== */
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: rgba(250, 250, 250, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 3vw;
+  z-index: 100;
+}
+
+.topnav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.topnav__logo svg { width: 28px; height: 28px; }
+
+.topnav__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.topnav__items {
+  display: flex;
+  gap: 0;
+}
+
+.topnav__item {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.topnav__item:hover { color: var(--text); }
+
+.topnav__item.is-active {
+  color: var(--red);
+}
+
+.topnav__item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: var(--red);
+}
+
+/* ===== COVER — SPLIT SCREEN ===== */
+.cover {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 52px;
+}
+
+.cover__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vh 4vw 6vh 5vw;
+  position: relative;
+}
+
+/* Giant background number */
+.cover__bg-num {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28vw;
+  color: rgba(201, 12, 15, 0.04);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cover__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.cover__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  color: var(--navy);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.cover__title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.cover__title-line span {
+  display: block;
+  transform: translateY(100%);
+  animation: titleSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cover__title-line:nth-child(2) span { animation-delay: 0.15s; }
+.cover__title-line:nth-child(3) span { animation-delay: 0.3s; }
+
+@keyframes titleSlideUp {
+  to { transform: translateY(0); }
+}
+
+/* Red thick accent line */
+.cover__accent {
+  width: 56px;
+  height: 5px;
+  background: var(--red);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 0.5s ease 0.5s forwards;
+}
+
+.cover__subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 400px;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s ease 0.6s forwards;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Metadata row */
+.cover__meta {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s ease 0.8s forwards;
+}
+
+.cover__meta-label {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.cover__meta-value {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+/* Right side — navy panel */
+.cover__right {
+  background: var(--bg-navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Geometric pattern overlay */
+.cover__right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image:
+    linear-gradient(30deg, rgba(255,255,255,0.1) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.1) 87.5%),
+    linear-gradient(150deg, rgba(255,255,255,0.1) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.1) 87.5%),
+    linear-gradient(30deg, rgba(255,255,255,0.1) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.1) 87.5%),
+    linear-gradient(150deg, rgba(255,255,255,0.1) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.1) 87.5%);
+  background-size: 60px 100px;
+  background-position: 0 0, 0 0, 30px 50px, 30px 50px;
+}
+
+.cover__right-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cover__right-logo {
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 0.5s forwards;
+}
+
+.cover__right-logo svg { width: 120px; height: 120px; }
+
+.cover__right-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation: fadeIn 0.6s ease 0.8s forwards;
+}
+
+.cover__right-tagline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 0.5rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 1s forwards;
+}
+
+/* Red vertical stripe */
+.cover__right-stripe {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--red);
+}
+
+/* ===== INTRO ===== */
+.intro {
+  min-height: 70vh;
+  padding: 10vh 5vw;
+  position: relative;
+}
+
+.intro__header {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+/* Oversized number */
+.intro__big-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(5rem, 10vw, 9rem);
+  color: rgba(201, 12, 15, 0.07);
+  line-height: 0.85;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(30px) rotateX(15deg);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro__big-num.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+}
+
+.intro__heading {
+  padding-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.intro__heading.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro__label {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.4rem;
+}
+
+.intro__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+/* Red underline */
+.intro__red-line {
+  width: 100%;
+  height: 4px;
+  background: var(--red);
+  margin-top: 0.5rem;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.intro__red-line.is-visible { transform: scaleX(1); }
+
+/* Two-column body */
+.intro__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.intro__body.is-visible { opacity: 1; transform: translateY(0); }
+
+.intro__body p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-mid);
+}
+
+.intro__body strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Cards with sharp edges */
+.intro__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.intro__card {
+  border: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  position: relative;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  margin-left: -1px;
+}
+
+.intro__card:first-child { margin-left: 0; }
+
+.intro__card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro__card:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  z-index: 2;
+}
+
+.intro__card:hover .intro__card-name { color: var(--white); }
+.intro__card:hover .intro__card-meta { color: rgba(255,255,255,0.6); }
+.intro__card:hover .intro__card-num { color: var(--red); opacity: 0.3; }
+
+.intro__card-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3rem;
+  color: rgba(201, 12, 15, 0.08);
+  line-height: 1;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.intro__card-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+  transition: color 0.3s ease;
+}
+
+.intro__card-meta {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  transition: color 0.3s ease;
+}
+
+.intro__card-meta strong {
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .topnav__items { display: none; }
+  .cover { grid-template-columns: 1fr; }
+  .cover__right { min-height: 40vh; }
+  .cover__bg-num { font-size: 50vw; }
+  .intro__header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .intro__big-num { font-size: 5rem; }
+  .intro__body { grid-template-columns: 1fr; }
+  .intro__cards { grid-template-columns: 1fr; }
+  .intro__card { margin-left: 0; margin-top: -1px; }
+}
+</style>
+</head>
+<body>
+
+<div class="variant-label">C &mdash; Corporate</div>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav__logo">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 122 28 A 78 78 0 1 1 78 28" fill="none" stroke="#C90C0F" stroke-width="12" stroke-linecap="round"/>
+      <line x1="100" y1="14" x2="100" y2="78" stroke="#C90C0F" stroke-width="12" stroke-linecap="round"/>
+      <text x="100" y="155" text-anchor="middle" font-family="'Syne', sans-serif" font-weight="700" font-size="62" fill="#C90C0F" letter-spacing="-1">K2</text>
+    </svg>
+    <span class="topnav__brand">K2Biznes</span>
+  </div>
+  <div class="topnav__items">
+    <div class="topnav__item is-active">00 Cover</div>
+    <div class="topnav__item">01 Wprowadzenie</div>
+    <div class="topnav__item">02 Zakres</div>
+    <div class="topnav__item">03 Cennik</div>
+    <div class="topnav__item">04 Proces</div>
+  </div>
+</nav>
+
+<!-- ===== COVER ===== -->
+<section class="cover">
+  <div class="cover__left">
+    <div class="cover__bg-num">K2</div>
+    <div class="cover__eyebrow">K2Biznes &mdash; Doradztwo Projektowe</div>
+    <h1 class="cover__title">
+      <div class="cover__title-line"><span>Oferta cenowa</span></div>
+      <div class="cover__title-line"><span>na wsparcie</span></div>
+      <div class="cover__title-line"><span>doradcze</span></div>
+    </h1>
+    <div class="cover__accent"></div>
+    <p class="cover__subtitle">Przygotowanie projektu dotacyjnego w ramach programu Fundusze Europejskie dla Nowoczesnej Gospodarki 2021-2027</p>
+    <div class="cover__meta">
+      <div>
+        <div class="cover__meta-label">Data oferty</div>
+        <div class="cover__meta-value">28 marca 2026</div>
+      </div>
+      <div>
+        <div class="cover__meta-label">Klient</div>
+        <div class="cover__meta-value">Nazwa Firmy Klienta</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover__right">
+    <div class="cover__right-content">
+      <div class="cover__right-logo">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 122 28 A 78 78 0 1 1 78 28" fill="none" stroke="#C90C0F" stroke-width="10" stroke-linecap="round"/>
+          <line x1="100" y1="14" x2="100" y2="78" stroke="#C90C0F" stroke-width="10" stroke-linecap="round"/>
+          <text x="100" y="155" text-anchor="middle" font-family="'Syne', sans-serif" font-weight="700" font-size="62" fill="#C90C0F" letter-spacing="-1">K2</text>
+        </svg>
+      </div>
+      <div class="cover__right-text">K2Biznes</div>
+      <div class="cover__right-tagline">Doradztwo &bull; Dotacje &bull; Innowacje</div>
+    </div>
+    <div class="cover__right-stripe"></div>
+  </div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="intro">
+  <div class="intro__header">
+    <div class="intro__big-num" data-reveal>01</div>
+    <div class="intro__heading" data-reveal>
+      <div class="intro__label">01 &mdash; Wprowadzenie</div>
+      <h2 class="intro__title">Wsparcie Doradcze</h2>
+      <div class="intro__red-line" data-reveal></div>
+    </div>
+  </div>
+
+  <div class="intro__body" data-reveal>
+    <p>Dziękujemy za rozmowę i zainteresowanie współpracą z K2Biznes. Poniżej przedstawiamy ofertę wsparcia doradczego w zakresie przygotowania projektu w ramach programu <strong>Fundusze Europejskie dla Nowoczesnej Gospodarki 2021-2027</strong>.</p>
+    <p><strong>Nazwa Firmy Klienta</strong> — firma produkcyjna zatrudniająca <strong>300</strong> osób, działająca w obszarze branży przemysłowej. Przedsiębiorstwo planuje złożyć projekt w ramach Działania Kredyt Ekologiczny programu FENG.</p>
+  </div>
+
+  <div class="intro__cards">
+    <div class="intro__card" data-reveal data-delay="0">
+      <div class="intro__card-num">01</div>
+      <div class="intro__card-name">Kredyt Ekologiczny</div>
+      <div class="intro__card-meta">Nabór: <strong>Q2 2026</strong><br>Inwestycje w efektywność energetyczną i OZE</div>
+    </div>
+    <div class="intro__card" data-reveal data-delay="1">
+      <div class="intro__card-num">02</div>
+      <div class="intro__card-name">Ścieżka SMART</div>
+      <div class="intro__card-meta">Nabór: <strong>Q3 2026</strong><br>Projekty B+R z wdrożeniem innowacji</div>
+    </div>
+    <div class="intro__card" data-reveal data-delay="2">
+      <div class="intro__card-num">03</div>
+      <div class="intro__card-name">Kredyt Technologiczny</div>
+      <div class="intro__card-meta">Nabór: <strong>Q4 2026</strong><br>Wdrożenie nowej technologii w MŚP</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const revealEls = document.querySelectorAll('[data-reveal]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.delay;
+      if (delay !== undefined) {
+        entry.target.style.transitionDelay = `${0.15 * parseInt(delay) + 0.3}s`;
+      }
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

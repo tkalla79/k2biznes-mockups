@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K2Biznes — Mockupy estetyczne oferty</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: #0f1118; color: #e0e0e0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; }
+h1 { font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+p.sub { font-size: 0.9rem; color: #888; margin-bottom: 3rem; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 700px; width: 100%; }
+a.card { display: block; padding: 2rem; border: 1px solid #2a2d3a; text-decoration: none; transition: all 0.3s ease; position: relative; overflow: hidden; }
+a.card:hover { border-color: #C90C0F; background: rgba(201,12,15,0.04); transform: translateY(-2px); }
+.card__letter { font-size: 2.5rem; font-weight: 700; color: #C90C0F; margin-bottom: 0.5rem; line-height: 1; }
+.card__name { font-size: 1.1rem; font-weight: 500; color: #fff; margin-bottom: 0.3rem; }
+.card__desc { font-size: 0.8rem; color: #777; line-height: 1.5; }
+.card__fonts { font-size: 0.65rem; color: #555; margin-top: 0.8rem; letter-spacing: 0.05em; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>K2Biznes — Mockupy oferty</h1>
+<p class="sub">4 warianty estetyczne do porownania. Kliknij, zeby otworzyc.</p>
+<div class="grid">
+  <a href="mockup-luxury.html" class="card">
+    <div class="card__letter">A</div>
+    <div class="card__name">Luxury / Editorial</div>
+    <div class="card__desc">Ciemna elegancja, asymetryczny layout, zlote akcenty, serif display font</div>
+    <div class="card__fonts">Playfair Display + DM Sans</div>
+  </a>
+  <a href="mockup-tech.html" class="card">
+    <div class="card__letter">B</div>
+    <div class="card__name">Tech / Futuristic</div>
+    <div class="card__desc">Dark UI, terminal vibes, glassmorphism, neonowy cyan, dot grid</div>
+    <div class="card__fonts">Space Mono + Outfit</div>
+  </a>
+  <a href="mockup-corporate.html" class="card">
+    <div class="card__letter">C</div>
+    <div class="card__name">Clean Corporate</div>
+    <div class="card__desc">Split screen bialy/navy, ostre krawedzie, bold geometric, sticky nav</div>
+    <div class="card__fonts">Syne + Source Sans 3</div>
+  </a>
+  <a href="mockup-brutalist.html" class="card">
+    <div class="card__letter">D</div>
+    <div class="card__name">Brutalist / Bold</div>
+    <div class="card__desc">Full-width headlines, marquee, grube bordery, monochromatyczny + red</div>
+    <div class="card__fonts">Bebas Neue + IBM Plex Sans</div>
+  </a>
+</div>
+</body>
+</html>
